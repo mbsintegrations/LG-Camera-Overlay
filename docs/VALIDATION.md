@@ -1,5 +1,14 @@
 # Validation record
 
+## 1.2.2 security and packaging validation, 10 December 2026
+
+- Runtime `ws` is pinned to 8.23.0. Runtime and build-tool dependency audits report zero vulnerabilities at the time of this release; this is a dated audit, not a future guarantee.
+- The official CLI 3.2.6 remained current but its shrinkwrap restored vulnerable packages after a fresh override installation. This project now uses a small static-app packager and patched tar 8.1.7 instead. The old CLI tree is absent from both manifests and release packages. External CLI installations remain outside these audits.
+- Player/relay assertions and 28 Node tests cover existing behaviour plus safe certificate-error classification and suppression of raw stderr. Linux, Windows and macOS CI also build and check both production and separate-test IPKs. The required macOS job uses an Intel hosted runner because the default ARM runner failed to acquire capacity; no test assertion was waived.
+- All ten app files match source byte-for-byte, including license notices. A separate Python standard-library reader checks the ar members, tar paths, modes, installed size, app identity and package metadata for both packages. The official CLI's metadata reader also accepted the generated production IPK in an isolated reference check on trusted input; it is not included in the release tree.
+- The HA script-engine regressions still run against 2026.10.1 and 2026.10.4 in network-isolated CI containers. These do not contact household HA or TVs. No new physical TV installation/viewing test or household deployment was performed for 1.2.2. TV player behaviour and HA blueprint bytes are unchanged from 1.2.1; the TV app version and dependency notice change.
+- The corrected #30 native-playback restriction and the #31 Windows certificate cause remain unresolved. The community playback results below apply to the reported 1.2.1 installations, not a physical 1.2.2 acceptance test. HA OS/Supervisor remains untested.
+
 ## 1.2.1 regression validation, 3 November 2026
 
 - An isolated NAS Docker container using the existing HA Test image (Home Assistant 2026.10.1) reproduced the old blueprint failure with a simulated screen-on rejection and passed nine cases using the real HA script engine. No TV integration or household configuration was loaded; the container had no network.

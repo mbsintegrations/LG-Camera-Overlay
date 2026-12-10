@@ -120,3 +120,5 @@ For a priority test, use the actual supported doorbell event or a controlled tes
 - **Launch succeeds but no video:** check the relay's tunnel, private route, stream access and FFmpeg; see [troubleshooting](TROUBLESHOOTING.md).
 
 Keep camera credentials, tokens and raw private event data out of public support reports. For evidence of what is actually operating or tested by the maintainer, use the [validation matrix](VALIDATION.md#tested-and-operating-setups), not the list of possible integrations above.
+
+A community [1.2.1 report](https://github.com/mbsintegrations/LG-Camera-Overlay/issues/30) now confirms a Frigate sensor and go2rtc RTSP restream on Debian LXC/Docker with working Vu+ HDMI playback on 55NANO819QA. Its corrected native-app video result is a failure despite working app menus; see [native playback limitations](TROUBLESHOOTING.md#native-app-menus-work-but-video-hides-the-overlay). This does not validate every Frigate event payload, object filter or detection zone.
