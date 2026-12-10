@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.2 — 10 December 2026
+
+- Update runtime ws to 8.23.0, fixing automatic-pong memory exhaustion (GHSA-37g9-w4hg-h9qr, PR #32). Rebuild/update the relay; a TV IPK alone does not patch it.
+- Replace the vulnerable build-only official CLI tree with a static-app IPK packager using patched tar 8.1.7. Preserve unminified app bytes/notices, package metadata and read/execute permissions. Audit runtime and tooling separately in CI.
+- Recognize common camera-preview certificate failures with private, actionable guidance; do not disable TLS verification. The specific Windows certificate cause in #31 remains unconfirmed.
+- Add OLED55B9PLA / firmware 05.50.00 community evidence for Netflix playback/audio, real UniFi detection, BACK and timeout on 1.2.1.
+- Document #30’s corrected 55NANO819QA report: HDMI live playback works; native-app menus work but native video hides the panel. No layering fix is claimed.
+- Player behaviour and HA blueprints are unchanged. Existing TV apps need no reinstall for the relay patch. HA OS App remains experimental and untested.
+
 ## 1.2.1 — 3 November 2026
 
 - Fix #28: an already-on TV rejecting the optional screen-on command no longer stops the camera launch. Both TV-active guards remain; actual launch errors are not suppressed. Thanks to Artur Laptev for the report.

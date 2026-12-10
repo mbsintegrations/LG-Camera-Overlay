@@ -49,3 +49,21 @@ Test recovery from your actual service restart and TV standby before relying on 
 ## Uninstall
 
 Disable/delete only the overlay alert automation and scripts, then its dedicated timer and unused blueprints. Stop/remove this relay's service or use `docker compose down` (preserve private folders until you decide to delete them). Remove Camera Overlay from Dev Manager, or use `ares-install --device YOUR_PROFILE --remove com.mbs.cameraoverlay`. Remove only this project's private key copies, token cache and logs when no longer needed. Do not disable Developer Mode if other apps depend on it, or delete shared CLI profiles without checking their other uses.
+
+## Native app menus work, but video hides the overlay
+
+On **55NANO819QA / webOS 22 / SDK 7.6.0 / firmware 04.60.92**, the corrected [1.2.1 report #30](https://github.com/mbsintegrations/LG-Camera-Overlay/issues/30) confirms HDMI Vu+ live playback works while actual native Netflix, Prime, Jellyfin and ARD/ZDF playback hides the panel. Menus alone are not a playback test. Non-DRM HEVC 1080p HDR also failed, so DRM alone does not explain the report.
+
+The cause is unconfirmed; hardware-plane ordering is a hypothesis. CSS z-index cannot establish priority over another app’s system video surface. LG’s [public app metadata reference](https://webostv.developer.lge.com/develop/references/appinfo-json) does not document an API that guarantees that ordering. No supported workaround has been verified; 1.2.2 does not claim to fix this. A known-working HDMI player is the practical alternative on this model. Do not root the TV, grant privileged permissions, switch sources or interrupt playback to force an alert.
+
+For diagnosis, record the exact model/firmware, Overlay version, app name/version, SDR/HDR mode and whether the same alert is visible in menus versus actual playback. Note only the selected camera route’s viewer count/first-frame status; a decoded frame does not prove on-screen visibility. Never post stream addresses, tokens, pairing keys, full HA traces or camera footage.
+
+## Camera preview TLS
+
+A Windows configurator preview certificate error is reported in [#31](https://github.com/mbsintegrations/LG-Camera-Overlay/issues/31), while that user’s Linux Docker relay works. These use separate executables and trust settings. A working Linux relay does not prove the Windows certificate chain is trusted. The exact cause is still unconfirmed.
+
+1. Note the setup ZIP version and failing step: dependency download, camera check, or Home Assistant connection. Record Node and FFmpeg versions. Share only the redacted error phrase, certificate issuer/type (public CA or self-signed/private CA), and whether the source is RTSP or RTSPS. Do not share the URL or token.
+2. Check the Windows clock, certificate expiry, hostname match, and whether the server supplies its intermediate certificate chain. A private IP with a hostname certificate can fail name validation. Correct the certificate/hostname or trust the verified issuing CA in the affected client.
+3. For **Node HTTPS** (HA or dependency downloads), follow your Node/npm version’s documented CA settings; for **FFmpeg RTSPS**, use the trust/CA configuration supported by that FFmpeg build. Browser, Node and FFmpeg trust stores can differ. The configurator does not apply browser trust to FFmpeg.
+
+Do not set `NODE_TLS_REJECT_UNAUTHORIZED=0`, disable npm strict-ssl, or globally turn off TLS verification. The preview now recognizes common FFmpeg certificate errors and shows safe guidance without displaying raw stderr. This improves diagnosis; it does not claim to repair #31’s unidentified certificate setup.

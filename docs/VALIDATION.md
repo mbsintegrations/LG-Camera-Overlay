@@ -33,7 +33,7 @@ Validation records cover 16, 25 and 31 October 2026. Historical viewing reports 
 | Linux x86-64 relay Docker container in CI | Real FFmpeg synthetic stream, WebSocket and cleanup checks, with simulated SSH | CI alone does not prove a physical TV route; the separate 25 October NAS acceptance below now covers one |
 | Windows/macOS automated tests | Node tests and relevant build checks passed | Does not prove Docker Desktop networking, startup or physical TV playback |
 | Windows Docker Desktop, Mac Docker Desktop, ARM64 Docker/Pi, shared HA/relay hosts | Documented installation approaches and resource recommendations | No end-to-end physical acceptance or benchmarked minimum for these deployments |
-| Non-UniFi detectors/cameras, including Frigate, MQTT and webhooks | Possible connection patterns described in [detection flow](DETECTION-FLOW.md) | Not tested integrations for this project; video and detection need independent validation |
+| Frigate sensor + go2rtc RTSP restream on Debian LXC/Docker | Community 1.2.1 report on 55NANO819QA: 4K H.264 source, HDMI Vu+ live playback works | Native-app video playback hides the panel; MQTT/webhooks remain documented examples, not physically validated here |
 | Direct HA OS App installation | Experimental package supplied with v1.1.0 | **NOT TESTED**: no HA OS/Supervisor ingress or lifecycle acceptance |
 | v1.1.0 configurator and Linux x64 NAS relay → separate HA 2026.10.1 test container → OLED65B9PLA | 25 October: 18 acceptance checks; pinned pairing, test app install, real stream, HA launch and user-confirmed panel/picture/sound/auto-close | One TV/camera; not HA OS, ARM64, Docker Desktop or a sustained capacity benchmark |
 
@@ -70,8 +70,10 @@ An additional **55NANO766QA** reported firmware **04.60.91** and SDK **7.6.0** t
 | LG TV model | Software as reported | Result | Report received |
 |---|---|---|---|
 | OLED77C2AUA | webOS26 11.2.0-3704 | User-reported working with all streaming apps they tested | 26 October 2026 |
+| OLED55B9PLA | Firmware 05.50.00; SDK not checked; Overlay 1.2.1 | Native Netflix actual video/audio continued; live UniFi G4 Instant high-resolution stream via manual HA script and real person detection; BACK and timeout worked. Linux VM/Proxmox Docker relay. Windows configurator preview certificate failure is separate and unresolved | [#31](https://github.com/mbsintegrations/LG-Camera-Overlay/issues/31), refreshed 10 December 2026 |
+| 55NANO819QA | webOS 22; SDK 7.6.0; firmware 04.60.92; Overlay 1.2.1 | Vu+ Solo 4K HDMI live playback works. Native Netflix/Prime/Jellyfin/ARD/ZDF menus show the panel, but actual native video playback hides it, including non-DRM HEVC 1080p HDR. Frigate/go2rtc 4K H.264, Debian LXC/Proxmox Docker relay | [Corrected #30](https://github.com/mbsintegrations/LG-Camera-Overlay/issues/30), refreshed 10 December 2026 |
 
-This community report was relayed by the maintainer. Individual app names/versions, playback paths, firmware and SDK values, and overlay release were not separately supplied.
+The OLED77C2AUA community report was relayed by the maintainer. Individual app names/versions, playback paths, firmware and SDK values, and overlay release were not separately supplied.
 
 ## Release preparation, 15 October 2026
 

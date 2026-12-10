@@ -12,3 +12,8 @@ On 31 October, the overlay was not visible above the OLED65B9PLA's active LG scr
 
 - [ ] Screensaver dismissal on other LG models and software versions.
 - [ ] HA OS/Supervisor installation, ingress and lifecycle acceptance.
+
+## Community follow-up
+
+- [ ] Investigate native-video overlay visibility on 55NANO819QA / firmware 04.60.92; #30 remains open. Do not generalize menu-only tests to playback.
+- [ ] Confirm the Windows configurator certificate-error source with the #31 reporter; preserve TLS verification.

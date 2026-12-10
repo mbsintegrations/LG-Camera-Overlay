@@ -11,7 +11,7 @@ function run(executable, args, { timeout = 15000, limit = 131072 } = {}) {
       stdio: ["ignore", "pipe", "pipe"],
       shell: false,
     });
-    let output = "",
+    let output = "", certificateFailure = false, stderrTail = "",
       size = 0,
       settled = false;
     const timer = setTimeout(() => {
@@ -32,9 +32,16 @@ function run(executable, args, { timeout = 15000, limit = 131072 } = {}) {
         finish(Error("too much output"));
       } else output += b;
     });
-    c.stderr.on("data", () => {});
+    c.stderr.on("data", (b) => {
+      // Classify locally; never return raw stderr (it can contain camera credentials).
+      stderrTail = (stderrTail + b.toString()).slice(-8192);
+      if (/certificate verify failed|certificate verification failed|unable to (?:get|verify).*issuer|self[- ]signed certificate|certificate has expired|hostname mismatch/i.test(stderrTail))
+        certificateFailure = true;
+    });
     c.on("close", (code) =>
-      code === 0 ? finish(null, output) : finish(Error("command failed")),
+      code === 0 ? finish(null, output) : finish(certificateFailure
+        ? Object.assign(Error("Camera TLS certificate verification failed. Check this computer’s date, the camera/server hostname and certificate chain, and the trusted CA configuration for this FFmpeg build. See Troubleshooting → Camera preview TLS. Do not disable certificate verification."), { safe: true })
+        : Error("command failed")),
     );
   });
 }

@@ -32,6 +32,13 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm test
       - run: npm audit --omit=dev
+      - run: npm ci --prefix tooling --ignore-scripts
+      - run: npm audit --prefix tooling
+      - run: npm run build
+      - run: node scripts/verify-package.cjs
+      - run: node scripts/build.cjs --test
+      - run: node scripts/verify-package.cjs --test
+      - run: python tests/ipk-format.py
   package:
     name: TV package
     runs-on: ubuntu-latest
@@ -41,8 +48,11 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci --prefix tooling --ignore-scripts
+      - run: npm audit --prefix tooling
       - run: npm run build
       - run: node scripts/verify-package.cjs
+      - run: node scripts/build.cjs --test && node scripts/verify-package.cjs --test
+      - run: python tests/ipk-format.py
       - run: sha256sum dist/*.ipk > dist/SHA256SUMS.txt
       - run: npm run build:setup
       - uses: actions/upload-artifact@v4
