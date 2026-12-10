@@ -1,5 +1,14 @@
 # Validation record
 
+## 1.2.2 security and packaging validation, 10 December 2026
+
+- Runtime `ws` is pinned to 8.23.0. Runtime and build-tool dependency audits report zero vulnerabilities at the time of this release; this is a dated audit, not a future guarantee.
+- The official CLI 3.2.6 remained current but its shrinkwrap restored vulnerable packages after a fresh override installation. This project now uses a small static-app packager and patched tar 8.1.7 instead. The old CLI tree is absent from both manifests and release packages. External CLI installations remain outside these audits.
+- Player/relay assertions and 28 Node tests cover existing behaviour plus safe certificate-error classification and suppression of raw stderr. Linux, Windows and macOS CI also build and check both production and separate-test IPKs. The required macOS job uses an Intel hosted runner because the default ARM runner failed to acquire capacity; no test assertion was waived.
+- All ten app files match source byte-for-byte, including license notices. A separate Python standard-library reader checks the ar members, tar paths, modes, installed size, app identity and package metadata for both packages. The official CLI's metadata reader also accepted the generated production IPK in an isolated reference check on trusted input; it is not included in the release tree.
+- The HA script-engine regressions still run against 2026.10.1 and 2026.10.4 in network-isolated CI containers. These do not contact household HA or TVs. No new physical TV installation/viewing test or household deployment was performed for 1.2.2. TV player behaviour and HA blueprint bytes are unchanged from 1.2.1; the TV app version and dependency notice change.
+- The corrected #30 native-playback restriction and the #31 Windows certificate cause remain unresolved. The community playback results below apply to the reported 1.2.1 installations, not a physical 1.2.2 acceptance test. HA OS/Supervisor remains untested.
+
 ## 1.2.1 regression validation, 3 November 2026
 
 - An isolated NAS Docker container using the existing HA Test image (Home Assistant 2026.10.1) reproduced the old blueprint failure with a simulated screen-on rejection and passed nine cases using the real HA script engine. No TV integration or household configuration was loaded; the container had no network.
@@ -33,7 +42,7 @@ Validation records cover 16, 25 and 31 October 2026. Historical viewing reports 
 | Linux x86-64 relay Docker container in CI | Real FFmpeg synthetic stream, WebSocket and cleanup checks, with simulated SSH | CI alone does not prove a physical TV route; the separate 25 October NAS acceptance below now covers one |
 | Windows/macOS automated tests | Node tests and relevant build checks passed | Does not prove Docker Desktop networking, startup or physical TV playback |
 | Windows Docker Desktop, Mac Docker Desktop, ARM64 Docker/Pi, shared HA/relay hosts | Documented installation approaches and resource recommendations | No end-to-end physical acceptance or benchmarked minimum for these deployments |
-| Non-UniFi detectors/cameras, including Frigate, MQTT and webhooks | Possible connection patterns described in [detection flow](DETECTION-FLOW.md) | Not tested integrations for this project; video and detection need independent validation |
+| Frigate sensor + go2rtc RTSP restream on Debian LXC/Docker | Community 1.2.1 report on 55NANO819QA: 4K H.264 source, HDMI Vu+ live playback works | Native-app video playback hides the panel; MQTT/webhooks remain documented examples, not physically validated here |
 | Direct HA OS App installation | Experimental package supplied with v1.1.0 | **NOT TESTED**: no HA OS/Supervisor ingress or lifecycle acceptance |
 | v1.1.0 configurator and Linux x64 NAS relay → separate HA 2026.10.1 test container → OLED65B9PLA | 25 October: 18 acceptance checks; pinned pairing, test app install, real stream, HA launch and user-confirmed panel/picture/sound/auto-close | One TV/camera; not HA OS, ARM64, Docker Desktop or a sustained capacity benchmark |
 
@@ -70,8 +79,10 @@ An additional **55NANO766QA** reported firmware **04.60.91** and SDK **7.6.0** t
 | LG TV model | Software as reported | Result | Report received |
 |---|---|---|---|
 | OLED77C2AUA | webOS26 11.2.0-3704 | User-reported working with all streaming apps they tested | 26 October 2026 |
+| OLED55B9PLA | Firmware 05.50.00; SDK not checked; Overlay 1.2.1 | Native Netflix actual video/audio continued; live UniFi G4 Instant high-resolution stream via manual HA script and real person detection; BACK and timeout worked. Linux VM/Proxmox Docker relay. Windows configurator preview certificate failure is separate and unresolved | [#31](https://github.com/mbsintegrations/LG-Camera-Overlay/issues/31), refreshed 10 December 2026 |
+| 55NANO819QA | webOS 22; SDK 7.6.0; firmware 04.60.92; Overlay 1.2.1 | Vu+ Solo 4K HDMI live playback works. Native Netflix/Prime/Jellyfin/ARD/ZDF menus show the panel, but actual native video playback hides it, including non-DRM HEVC 1080p HDR. Frigate/go2rtc 4K H.264, Debian LXC/Proxmox Docker relay | [Corrected #30](https://github.com/mbsintegrations/LG-Camera-Overlay/issues/30), refreshed 10 December 2026 |
 
-This community report was relayed by the maintainer. Individual app names/versions, playback paths, firmware and SDK values, and overlay release were not separately supplied.
+The OLED77C2AUA community report was relayed by the maintainer. Individual app names/versions, playback paths, firmware and SDK values, and overlay release were not separately supplied.
 
 ## Release preparation, 15 October 2026
 

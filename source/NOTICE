@@ -9,5 +9,5 @@ Upstream: https://github.com/phoboslab/jsmpeg
 
 Node runtime dependencies are installed separately through npm:
 ws (MIT); ssh2 (MIT), with its own dependency license notices.
-The optional official @webos-tools/cli build tool is installed separately.
+The build-only tar library is installed separately under tooling/; it is not included in the TV app. The optional official webOS CLI is not a project dependency.
 FFmpeg is a separately installed system dependency, not bundled in IPK/source assets.

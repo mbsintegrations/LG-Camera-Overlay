@@ -110,8 +110,8 @@ On OLED65B9PLA (firmware 05.50.00, SDK 4.10.0), a plain overlay was hidden by LG
 ### Upgrade from 1.0.0 or 1.1.0
 
 1. Back up your private relay folder and your HA scripts/automations. Keep the old package until the new version passes a viewing test.
-2. Extract the 1.2.1 setup ZIP into a new folder. Start the configurator; existing saved settings on the same setup computer remain available. Install the 1.2.1 TV app on each TV you use. Do not uninstall the Launcher app or its helper.
-3. Build the new relay image with `docker build -t lg-camera-overlay:1.2.1 .` from the extracted source. In your existing private runtime Compose file, change only the image tag to `lg-camera-overlay:1.2.1`, then run `docker compose up -d`. Keep your existing private folder/volume mappings. Do not extract a new private bundle over a working runtime folder.
+2. Extract the 1.2.2 setup ZIP into a new folder. Start the configurator; existing saved settings on the same setup computer remain available. Install the 1.2.2 TV app on each TV you use. Do not uninstall the Launcher app or its helper.
+3. Build the new relay image with `docker build -t lg-camera-overlay:1.2.2 .` from the extracted source. In your existing private runtime Compose file, change only the image tag to `lg-camera-overlay:1.2.2`, then run `docker compose up -d`. Keep your existing private folder/volume mappings. Do not extract a new private bundle over a working runtime folder.
 4. Re-import the launch and alert blueprints from their existing project URLs. Import the new [pause/resume blueprint](../blueprints/automation/pause-overlays.yaml) if wanted. Existing scripts and alert automations continue with defaults: screensaver restoration off and no pause helper selected.
 5. Choose appearance settings in your camera scripts, select an optional shared pause helper in each alert coordinator, and enable screen restoration only where wanted. Configurator users can regenerate scripts after selecting the new controls.
 6. Watch one manual camera test, then test normal/priority alerts and pause/resume. Check Launcher still behaves normally if installed. Keep only one Developer Mode renewal owner.
@@ -119,3 +119,13 @@ On OLED65B9PLA (firmware 05.50.00, SDK 4.10.0), a plain overlay was hidden by LG
 Rollback: reinstall the previous TV IPK, restore your blueprint/script backups and switch the Compose image back to the retained prior image tag. Private camera addresses and TV keys do not need to change.
 
 Re-import a blueprint to update it, then inspect the automations/scripts using it and test a manual launch. Keep a prior blueprint/config copy to roll back. No HA custom integration or HACS repository entry is involved. See the [native LG integration documentation](https://www.home-assistant.io/integrations/webostv/) for supported webOS control setup.
+
+## Upgrade to 1.2.2 (security update)
+
+The runtime WebSocket dependency changes, so updating only the TV IPK is insufficient. Back up your private configuration and keys.
+
+- **Docker relay:** build `lg-camera-overlay:1.2.2` from the 1.2.2 source, update only this relay’s image tag in your private Compose file and recreate that service. Keep its volumes, camera settings, token, ports and TV pairings.
+- **Native Node relay:** stop only the Overlay service, replace its public code/package files with 1.2.2 and run `npm ci --omit=dev --ignore-scripts` in that release folder, then restart it with the existing private data directory. Preserve any installation-specific service adapter.
+- **Configurator:** close the old setup and start the 1.2.2 ZIP from a new folder. It uses existing settings on the same setup computer. Regenerate a private Docker export if you need its new image tag.
+
+The TV player and HA blueprints are unchanged from 1.2.1 apart from TV app version metadata/notices. Existing 1.2.0/1.2.1 TV apps do not need reinstalling for the relay security fix. Users still on the 1.2.0 launch blueprint must also apply the separate 1.2.1 screensaver fix above. This release does not fix native-video layering on the 55NANO819QA.
