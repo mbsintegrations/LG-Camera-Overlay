@@ -15,5 +15,6 @@ On 31 October, the overlay was not visible above the OLED65B9PLA's active LG scr
 
 ## Community follow-up
 
-- [ ] Investigate native-video overlay visibility on 55NANO819QA / firmware 04.60.92; #30 remains open. Do not generalize menu-only tests to playback.
-- [ ] Confirm the Windows configurator certificate-error source with the #31 reporter; preserve TLS verification.
+- [x] Record and acknowledge community compatibility reports #30 and #31; both closed after adding their results and limitations to the documentation.
+- [ ] Further validation of native-video overlay visibility on 55NANO819QA / firmware 04.60.92. Do not generalize menu-only tests to playback.
+- [ ] Further validation of Windows configurator certificate handling as additional diagnostic evidence becomes available; preserve TLS verification.

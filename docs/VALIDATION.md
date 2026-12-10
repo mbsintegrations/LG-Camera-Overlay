@@ -84,6 +84,8 @@ An additional **55NANO766QA** reported firmware **04.60.91** and SDK **7.6.0** t
 
 The OLED77C2AUA community report was relayed by the maintainer. Individual app names/versions, playback paths, firmware and SDK values, and overlay release were not separately supplied.
 
+Compatibility reports **#30 and #31 were recorded and closed on 10 December 2026**, with thanks to both contributors. Their confirmed results and reported limitations remain in the table above. Closing these reports records completion of the documentation; it does not claim that the native-playback limitation or Windows certificate behaviour was fixed.
+
 ## Release preparation, 15 October 2026
 
 Automated checks cover app launch/relaunch cleanup, stale callbacks, BACK and timeout, URL and size/duration bounds; shared encoders, independent TV replacement, slow clients, rejected routes, pinned SSH identity, software fallback, spawn-failure cleanup, private stderr suppression, per-TV renewal thresholds and retry scheduling; and strict configuration validation.
