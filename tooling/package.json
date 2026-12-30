@@ -2,6 +2,6 @@
   "private": true,
   "engines": { "node": ">=22" },
   "devDependencies": {
-    "tar": "8.1.7"
+    "tar": "8.2.2"
   }
 }
